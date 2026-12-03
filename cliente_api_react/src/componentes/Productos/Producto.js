@@ -8,10 +8,13 @@ const Producto = ({ producto }) => {
             <div className="info-producto">
                 <p className="nombre">{nombre}</p>
                 <p className="precio">Precio: {precio}</p>
-                
-                {imagen ? (
-                    <img src={imagen} alt={nombre} width="200" />
-                ) : null}
+                {
+                    imagen ?
+                    (<img src = {
+                        `http://localhost:5000/${imagen}`
+                    } width={200}></img>)
+                    : null
+                }
             </div>
             
             <div className="acciones">

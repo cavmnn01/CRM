@@ -1,6 +1,6 @@
 import React from "react";
 const Cliente = ({cliente}) => {
-    const {_id, nombre, apellido, telefono, empresa, email} = cliente
+    const {_id, nombre, apellido, telefono, empresa, email, imagen} = cliente
     return (
         <li class="cliente">
             <div class="info-cliente">
@@ -8,6 +8,7 @@ const Cliente = ({cliente}) => {
                 <p class="empresa"> Empresa: {empresa}</p>
                 <p>email: {email}</p>
                 <p>Telefono: {telefono}</p>
+                {imagen && <img src={`http://localhost:5000/${imagen}`} alt={`Foto de ${nombre} ${apellido}`} width={200} />}
             </div>
             <div class="acciones">
                 <a href="#" class="btn btn-azul">

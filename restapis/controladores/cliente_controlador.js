@@ -1,4 +1,38 @@
 const Clientes = require("../models/Clientes.js")
+const multer = require("multer")
+const shortid = require("shortid")
+const path = require("path")
+
+const configurationMulter = {
+    storage: multer.diskStorage({
+        destination: function (req, file, cb) {
+            cb(null, path.join(__dirname, '../uploads'))
+        },
+        filename: function (req, file, cb) {
+            const extension = file.mimetype.split('/')[1]
+            cb(null, `${shortid.generate()}.${extension}`)
+        }
+    }),
+    fileFilter(req, file, cb) {
+        if (file.mimetype == "image/jpeg" || file.mimetype == "image/png" || file.mimetype == "image/webp") {
+            cb(null, true)
+        } else {
+            cb(new Error('Formato no válido'))
+        }
+    }
+}
+
+const upload = multer(configurationMulter).single('imagen')
+
+exports.subirArchivo = (req, res, next) => {
+    upload(req, res, function (error) {
+        if (error) {
+            return res.status(400).json({ mensaje: error.message })
+        }
+        return next()
+    })
+}
+
 exports.mostrar_clientes = async (req, res, next) => {
     try {
         const clientes = await Clientes.find({})
@@ -6,20 +40,48 @@ exports.mostrar_clientes = async (req, res, next) => {
 
     } catch (error) {
         console.log("error", error)
-        next()
+        res.status(500).json({ mensaje: "No se pudieron consultar los clientes" })
     }
 }
 
 exports.nuevo_cliente = async (req, res, next) => {
     const nuevocliente = new Clientes(req.body)
     try {
+        if (req.file) {
+            nuevocliente.imagen = req.file.filename
+        }
         await nuevocliente.save()
-        res.json("Cliente agregado exitosamente :D")
+        res.status(201).json(nuevocliente)
 
 
     } catch (error) {
         console.log("error", error)
-        next()
+        const status = error.code === 11000 ? 409 : 400
+        res.status(status).json({ mensaje: error.message })
     }
 
+}
+
+exports.actualizar_cliente = async (req, res) => {
+    try {
+        const cambios = { ...req.body }
+        if (req.file) {
+            cambios.imagen = req.file.filename
+        }
+
+        const cliente = await Clientes.findByIdAndUpdate(req.params.id, cambios, {
+            new: true,
+            runValidators: true
+        })
+
+        if (!cliente) {
+            return res.status(404).json({ mensaje: "Cliente no encontrado" })
+        }
+
+        res.json(cliente)
+    } catch (error) {
+        console.log("error", error)
+        const status = error.code === 11000 ? 409 : 400
+        res.status(status).json({ mensaje: error.message })
+    }
 }
