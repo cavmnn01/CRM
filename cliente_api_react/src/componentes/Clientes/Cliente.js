@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 const Cliente = ({cliente}) => {
     const {_id, nombre, apellido, telefono, empresa, email, imagen} = cliente
     return (
@@ -11,10 +12,10 @@ const Cliente = ({cliente}) => {
                 {imagen && <img src={`http://localhost:5000/${imagen}`} alt={`Foto de ${nombre} ${apellido}`} width={200} />}
             </div>
             <div class="acciones">
-                <a href="#" class="btn btn-azul">
+                <Link to={`/clientes/editar/${_id}`} class="btn btn-azul">
                     <i class="fas fa-pen-alt"></i>
                     Editar Cliente
-                </a>
+                </Link>
                 <button type="button" class="btn btn-rojo btn-eliminar">
                     <i class="fas fa-times"></i>
                     Eliminar Cliente

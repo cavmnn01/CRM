@@ -60,4 +60,26 @@ exports.nuevo_producto = async (req, res, next) => {
     }
 };
 
+exports.actualizar_producto = async (req, res, next) => {
+    try {
+        let producto_anterior = await Productos.findById(req.params.idProducto)
+        let nuevo_producto = req.body
+        if (req.file){
+            nuevo_producto.imagen = req.file.filename  
+        }
+        else{
+            nuevo_producto.imagen = producto_anterior.imagen
+        } 
+        let producto = await Productos.findOneAndUpdate({_id:req.params.idProducto},
+            nuevo_producto, {
+                new: true
+            }
+        )
+        res.json(producto)
+    } catch (error) {
+        console.log("error", error);
+        next(error);
+    }
+}
+
     

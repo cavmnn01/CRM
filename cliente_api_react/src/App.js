@@ -9,6 +9,7 @@ import Pedidos from './componentes/Pedidos/Pedidos.js'
 import Productos from './componentes/Productos/Productos.js'
 import NuevoProducto from './componentes/Productos/NuevoProducto.js'
 import NuevoCliente from './componentes/Clientes/NuevoCliente.js'
+import EditarCliente from './componentes/Clientes/EditarClientes.js';
 
 
 function App() {
@@ -25,6 +26,7 @@ function App() {
               <Route exact path='/pedidos' element = {<Pedidos></Pedidos>}> </Route>
               <Route exact path='/productos' element = {<Productos></Productos>}> </Route>
               <Route exact path='/productos/nuevo' element = {<NuevoProducto></NuevoProducto>}></Route>
+              <Route exact path= '/clientes/editar/:id' element = {<EditarCliente/>}></Route>
             </Routes>
           </main>
 
