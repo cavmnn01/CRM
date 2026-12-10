@@ -29,7 +29,13 @@ const Productos = () => {
             Nuevo Producto</Link>
             <ul>
                 {productos.map(producto => (
-                    <Producto producto = {producto} />
+                    <Producto
+                        key={producto._id}
+                        producto={producto}
+                        onEliminar={(idProducto) => guardarProductos(productosActuales =>
+                            productosActuales.filter(item => item._id !== idProducto)
+                        )}
+                    />
                 ))}
             </ul>
 

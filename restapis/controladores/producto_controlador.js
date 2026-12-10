@@ -82,4 +82,18 @@ exports.actualizar_producto = async (req, res, next) => {
     }
 }
 
+exports.eliminar_producto = async (req, res, next) => {
+    try {
+        await Productos.findOneAndDelete({
+            _id: req.params.idProducto
+        });
+        res.json({
+            mensaje: "El producto ha sido eliminado"
+        });
+    } catch (error) {
+        console.log("error", error);
+        next(error);
+    }
+};
+
     
