@@ -1,6 +1,7 @@
 import React from "react";
 import Swal from "sweetalert2";
 import { Link } from "react-router-dom";
+
 const Cliente = ({ cliente }) => {
   const { _id, nombre, apellido, telefono, empresa, email, imagen } = cliente;
   const eliminarCliente = async (idCliente) => {
@@ -30,7 +31,7 @@ const Cliente = ({ cliente }) => {
         console.log(Error);
         alert("Error");
       }
-    }
+    } 
   };
   return (
     <li class="cliente">

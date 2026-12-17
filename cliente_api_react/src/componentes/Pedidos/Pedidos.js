@@ -20,7 +20,7 @@ const Pedidos = () => {
 
     return (
         <>
-            <h2>Pedidos</h2>
+            <h1>Pedidos</h1>
 
             <ul className="listado-pedidos">
                 {pedidos.map(pedido => (

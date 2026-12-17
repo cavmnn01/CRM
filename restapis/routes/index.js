@@ -2,7 +2,9 @@ const express = require('express');
 const cliente_controlador = require('../controladores/cliente_controlador');
 const pedidos_controlador = require('../controladores/pedido_controlador');
 const producto_controlador = require('../controladores/producto_controlador');
+const usuario_controlador = require ('../controladores/usuario_controlador');
 const router = express.Router();
+
 
 module.exports = function () {
 
@@ -20,6 +22,11 @@ module.exports = function () {
     router.post("/productos", producto_controlador.subirArchivo, producto_controlador.nuevo_producto);
     router.put("/productos/:idProducto", producto_controlador.subirArchivo, producto_controlador.actualizar_producto);
     router.delete("/productos/:idProducto", producto_controlador.eliminar_producto);
+
+    // Generación de usuario
+
+    router.post("/crear-usuario", usuario_controlador.registrarUsuario)
+    router.post("/autenticar-usuario", usuario_controlador.autenticarUsuario)
 
 
     return router;

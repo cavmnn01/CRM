@@ -126,6 +126,29 @@ h2 {
     margin:0;
     color: white;
 }
+.accesos-usuario {
+    display: flex;
+    gap: 1.5rem;
+}
+.accesos-usuario a {
+    color: white;
+    font-weight: 700;
+}
+.accesos-usuario a:hover {
+    text-decoration: underline;
+}
+.accesos-usuario button {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: white;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+.accesos-usuario button:hover {
+    text-decoration: underline;
+}
 .contenido-barra {
     text-align: center;
 }

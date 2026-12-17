@@ -11,12 +11,16 @@
     "start": "nodemon ./index.js"
   },
   "nodemonConfig": {
-    "ignore": ["uploads/**"]
+    "ignore": [
+      "uploads/**"
+    ]
   },
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "body-parser": "^2.4.0",
     "cors": "^2.8.6",
     "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
     "mongoose": "^9.11.4",
     "multer": "^2.5.0",
     "nodemon": "^3.1.14",
